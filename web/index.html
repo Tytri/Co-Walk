@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Co-Walk 清涼路線</title>
+  </head>
+  <body>
+    <header>
+      <h1>Co-Walk 清涼路線</h1>
+      <button id="font-toggle" type="button">長者大字體：關</button>
+      <button id="settings-toggle" type="button">個人設定</button>
+    </header>
+
+    <section id="settings" hidden>
+      <h2>個人背景設定（只存本機）</h2>
+      <label><input type="checkbox" id="pref-stepfree" /> 需要無梯級路線</label>
+      <label><input type="checkbox" id="pref-heat" /> 對熱特別敏感（更保守繞道）</label>
+      <label>步行速度 <input type="range" id="pref-speed" min="3" max="6" step="0.5" value="4" /> <span id="speed-label">4</span> km/h</label>
+      <p class="hint">這些偏好只寫入 localStorage，不會隨路線一起上傳。</p>
+    </section>
+
+    <section id="status">
+      <strong id="weather-line">天氣載入中…</strong>
+      <div id="heat-meter" class="heat-normal">
+        <span id="heat-label">熱壓力計：尚無路線</span>
+        <div class="meter"><div id="heat-fill"></div></div>
+      </div>
+    </section>
+
+    <main>
+      <div id="map" aria-label="路線地圖"></div>
+      <aside id="panel">
+        <h2>路線</h2>
+        <p class="hint">依序在地圖點選起點與終點。</p>
+        <p id="route-info">尚未規劃路線。</p>
+        <button id="plan" type="button">規劃清涼路線</button>
+        <button id="share" type="button" disabled>分享路線</button>
+
+        <h2>AI 景觀標籤</h2>
+        <input id="ai-text" type="text" placeholder="例如：有遮蔭的樓梯" maxlength="500" />
+        <input id="ai-photo" type="file" accept="image/*" />
+        <button id="ai-search" type="button">找符合標籤的路線</button>
+        <p id="ai-result" class="hint"></p>
+
+        <h2>社區清涼路線</h2>
+        <ul id="community"></ul>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Map from Lands Department / 地政總署</span>
+      <span id="offline-note"></span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

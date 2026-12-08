@@ -1,0 +1,30 @@
+{
+  "name": "co-walk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test scripts/test/*.test.ts",
+    "weather": "tsx scripts/src/weather.ts",
+    "build:region": "tsx scripts/src/build-region.ts",
+    "export:community": "tsx scripts/src/export-community.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.2.0",
+    "idb": "^8.0.0",
+    "leaflet": "^1.9.4",
+    "suncalc": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.12",
+    "@types/node": "^22.0.0",
+    "@types/suncalc": "^1.9.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "district": "mongkok",
+  "generatedAt": "2026-12-08T10:00:48.236Z",
+  "routes": [
+    {
+      "id": "r2",
+      "nodeIds": [
+        "n3",
+        "n4"
+      ],
+      "tags": [
+        "covered"
+      ],
+      "heat": 8,
+      "verifiedAt": "2026-12-08T11:00:00Z"
+    }
+  ]
+}

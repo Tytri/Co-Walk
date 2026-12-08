@@ -1,0 +1,14 @@
+name = "cowalk-worker"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cowalk"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "worker/migrations"
+
+[vars]
+LLM_MODEL = "@cf/meta/llama-3.2-11b-vision-instruct"
+LLM_BASE_URL = "https://api.cloudflare.com/client/v4/accounts/REPLACE_WITH_ACCOUNT_ID/ai/v1"
+DEDUP_SALT = "REPLACE_WITH_RANDOM_SALT"

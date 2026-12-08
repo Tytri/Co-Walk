@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "district": "ssp",
+  "generatedAt": "2026-12-08T10:00:48.236Z",
+  "routes": [
+    {
+      "id": "r1",
+      "nodeIds": [
+        "n1",
+        "n2"
+      ],
+      "tags": [
+        "shaded"
+      ],
+      "heat": 4,
+      "verifiedAt": "2026-12-08T10:00:00Z"
+    }
+  ]
+}

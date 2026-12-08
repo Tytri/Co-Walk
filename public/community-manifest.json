@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-08T10:00:48.236Z",
+  "districts": {
+    "ssp": {
+      "version": 1,
+      "file": "community_ssp.json"
+    },
+    "mongkok": {
+      "version": 1,
+      "file": "community_mongkok.json"
+    }
+  }
+}

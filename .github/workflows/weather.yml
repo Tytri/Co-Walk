@@ -1,0 +1,41 @@
+name: Publish weather snapshot
+
+# GitHub Actions cron is UTC. These expressions cover 07:00-19:00 HKT
+# (every 30 minutes) and deliberately skip the night.
+on:
+  schedule:
+    - cron: '0,30 23 * * *'
+    - cron: '0,30 0-10 * * *'
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build weather-latest.json
+        run: npm run weather -- public/weather-latest.json
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/weather-latest.json
+          if git diff --cached --quiet; then
+            echo "No weather change to commit"
+          else
+            git commit -m "chore: weather snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
