@@ -12,7 +12,7 @@
 
 「日間每 30 分鐘」在 UTC 要拆成三條 cron，這是 Actions 的限制，不是設計意圖改變。
 
-**Repo 必須是 Public**，否則 Actions minutes 不再免費。Pages 建議由 `main` 分支的 `/public` 目錄提供；靜態檔案自帶 CORS 與 CDN 快取，且計為 Pages 流量而非 Worker 請求。
+**Repo 必須是 Public**，否則 Actions minutes 不再免費。Pages 必須在 Settings → Pages → Source 設為 **GitHub Actions**，由 `.github/workflows/deploy-pages.yml` 把 `public/` 部署上去（branch source 只支援 root 或 `/docs`，無法指向 `/public`）。靜態檔案自帶 CORS 與 CDN 快取，且計為 Pages 流量而非 Worker 請求。
 
 **失敗行為：** HKO 任一端點失敗時 `refreshWeather()` 保留舊檔並印出警告，不覆蓋成空資料。D1 匯出只納入 `status = 'verified'` 且 `expiry_reports < 3` 的路線；空分區仍產生空陣列檔，避免客戶端反覆重試。
 

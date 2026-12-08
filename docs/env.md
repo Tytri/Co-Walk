@@ -28,7 +28,7 @@ npx wrangler deploy --dry-run
 | `CLOUDFLARE_API_TOKEN` | secret | `community.yml` 以 `wrangler d1 execute --remote` 讀取路線 |
 | `D1_DATABASE_NAME` | variable | D1 資料庫名稱（預設 `cowalk`） |
 
-Repo 必須設為 **Public** 才享有免費 Actions 分鐘數。Pages 由 `main` 分支的 `/public` 提供。前端打包時另需 build-time 變數 `VITE_WORKER_URL`（見 `docs/client-behavior.md`）。
+Repo 必須設為 **Public** 才享有免費 Actions 分鐘數。Pages 需在 Settings → Pages → Source 選 **GitHub Actions**，由 `.github/workflows/deploy-pages.yml` 部署 `public/`。前端打包時另需 build-time 變數 `VITE_WORKER_URL`（見 `docs/client-behavior.md`）。
 
 ## 部署順序
 
