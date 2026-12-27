@@ -1,10 +1,10 @@
 {
-  "observedAt": "2026-12-27T12:50:00+08:00",
-  "generatedAt": "2026-12-27T05:06:18.019Z",
-  "temperatureC": 14,
-  "relativeHumidity": 27,
-  "directRadiationWm2": 897.5,
-  "diffuseRadiationWm2": 119,
+  "observedAt": "2026-12-27T19:50:00+08:00",
+  "generatedAt": "2026-12-27T11:58:48.197Z",
+  "temperatureC": 13,
+  "relativeHumidity": 32,
+  "directRadiationWm2": 0,
+  "diffuseRadiationWm2": 0,
   "source": {
     "radiation": "https://data.weather.gov.hk/weatherAPI/hko_data/regional-weather/latest_1min_solar_uc.csv",
     "weather": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en"
