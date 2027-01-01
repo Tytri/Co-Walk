@@ -1,8 +1,8 @@
 {
-  "observedAt": "2027-01-01T23:00:00+08:00",
-  "generatedAt": "2027-01-01T15:16:48.374Z",
+  "observedAt": "2027-01-02T02:30:00+08:00",
+  "generatedAt": "2027-01-01T18:44:05.813Z",
   "temperatureC": 16,
-  "relativeHumidity": 54,
+  "relativeHumidity": 51,
   "directRadiationWm2": 0,
   "diffuseRadiationWm2": 0.5,
   "source": {
